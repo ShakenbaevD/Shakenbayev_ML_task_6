@@ -1,0 +1,66 @@
+{
+  "student_id": "S24073246",
+  "variant": 2,
+  "seed": 24073246,
+  "features": [
+    "city",
+    "plan",
+    "contract",
+    "age",
+    "tenure_months",
+    "monthly_fee_tg",
+    "data_used_gb",
+    "support_calls_90d",
+    "late_payments_12m",
+    "outages_90d"
+  ],
+  "excluded": {
+    "customer_id": "Identifier.",
+    "days_since_last_login": "Later training export date introduces post-snapshot information.",
+    "churned": "Target, not a predictor."
+  },
+  "selection": {
+    "development_rows": 4800,
+    "folds": 3,
+    "metric": "precision_at_10",
+    "candidates": {
+      "logistic_regression": {
+        "fold_precision_at_10": [
+          0.55,
+          0.4875,
+          0.46875
+        ],
+        "mean_precision_at_10": 0.5020833333333333,
+        "std_precision_at_10": 0.04254287053471281
+      },
+      "hist_gradient_boosting": {
+        "fold_precision_at_10": [
+          0.55625,
+          0.53125,
+          0.49375
+        ],
+        "mean_precision_at_10": 0.5270833333333332,
+        "std_precision_at_10": 0.03145764348029479
+      },
+      "random_forest": {
+        "fold_precision_at_10": [
+          0.56875,
+          0.54375,
+          0.5125
+        ],
+        "mean_precision_at_10": 0.5416666666666666,
+        "std_precision_at_10": 0.0281828109551431
+      }
+    },
+    "selected_model": "random_forest"
+  },
+  "holdout": {
+    "rows": 1200,
+    "top_rows": 120,
+    "true_churners_in_top": 62,
+    "precision_at_10": 0.5166666666666667,
+    "churn_prevalence": 0.14833333333333334
+  },
+  "final_training_rows": 6000,
+  "submission_rows": 4000
+}

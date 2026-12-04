@@ -22,9 +22,12 @@ In Git Bash, use forward slashes:
 ```bash
 ./.venv/Scripts/python.exe -m pip install -r requirements.txt
 ./.venv/Scripts/python.exe part_a.py
+./.venv/Scripts/python.exe part_b.py
 ```
 
 `part_a.py` compares three models by development cross-validation, evaluates the selected model on an untouched holdout, then refits on all training rows and creates `churn_scores.csv`. It also updates Part A of `REPORT.md` and writes the validation details to `metrics_part_a.json`.
+
+`part_b.py` chooses 2–8 customer groups by silhouette after standardising behaviour and spend, then ranks unusual records by cluster-specific robust Mahalanobis distance. It creates `segments.csv`, `unusual.csv`, `segment_profiles.csv` and `metrics_part_b.json`, and updates Part B of `REPORT.md`. The true type/error labels are hidden, so internal diagnostics are not presented as hidden-test accuracy.
 
 ## Planned deliverables
 

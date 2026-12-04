@@ -1,0 +1,5 @@
+segment,count,profile,monthly_spend_tg,data_gb,voice_min,roaming_days,topups_per_month
+0,300,low usage and low spend,2976.5,4.1,126.0,0.0,2.0
+1,610,voice-heavy customers,8201.5,8.2,893.0,1.0,5.0
+2,387,frequent roaming,8642.0,19.6,359.0,9.0,6.0
+3,703,data-heavy customers,8676.0,40.7,153.0,1.0,4.0

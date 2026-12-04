@@ -1,0 +1,88 @@
+{
+  "student_id": "S24073246",
+  "variant": 2,
+  "seed": 24073246,
+  "features": [
+    "monthly_spend_tg",
+    "data_gb",
+    "voice_min",
+    "roaming_days",
+    "topups_per_month"
+  ],
+  "excluded": {
+    "customer_id": "Output identifier.",
+    "account_number": "Billing identifier."
+  },
+  "preprocessing": "StandardScaler on the five behavioural/spend features.",
+  "clustering": {
+    "method": "KMeans",
+    "n_init": 30,
+    "silhouette_by_k": {
+      "2": 0.33457727112569025,
+      "3": 0.4336783475740948,
+      "4": 0.5457195866379736,
+      "5": 0.47963616214651505,
+      "6": 0.3958140276977848,
+      "7": 0.3765338067997932,
+      "8": 0.3604085901227888
+    },
+    "selected_k": 4,
+    "selected_silhouette": 0.5457195866379736,
+    "profiles": [
+      {
+        "segment": 0,
+        "count": 300,
+        "profile": "low usage and low spend",
+        "monthly_spend_tg": 2976.5,
+        "data_gb": 4.1,
+        "voice_min": 126.0,
+        "roaming_days": 0.0,
+        "topups_per_month": 2.0
+      },
+      {
+        "segment": 1,
+        "count": 610,
+        "profile": "voice-heavy customers",
+        "monthly_spend_tg": 8201.5,
+        "data_gb": 8.2,
+        "voice_min": 893.0,
+        "roaming_days": 1.0,
+        "topups_per_month": 5.0
+      },
+      {
+        "segment": 2,
+        "count": 387,
+        "profile": "frequent roaming",
+        "monthly_spend_tg": 8642.0,
+        "data_gb": 19.6,
+        "voice_min": 359.0,
+        "roaming_days": 9.0,
+        "topups_per_month": 6.0
+      },
+      {
+        "segment": 3,
+        "count": 703,
+        "profile": "data-heavy customers",
+        "monthly_spend_tg": 8676.0,
+        "data_gb": 40.7,
+        "voice_min": 153.0,
+        "roaming_days": 1.0,
+        "topups_per_month": 4.0
+      }
+    ],
+    "true_type_ARI": null,
+    "note": "True customer types are hidden; silhouette is an internal separation metric."
+  },
+  "anomalies": {
+    "method": "Minimum squared Mahalanobis distance to cluster-specific MinCovDet fits.",
+    "support_fraction": 0.85,
+    "review_count": 40,
+    "lowest_selected_distance": 127.38753041895153,
+    "highest_unselected_distance": 38.488643309230575,
+    "huber_top40_agreement": 40,
+    "smallest_selected_charge_residual_tg": 2639.3322637449055,
+    "largest_unselected_charge_residual_tg": 820.1335363412836,
+    "true_error_count_in_top40": null,
+    "note": "Error labels are hidden; agreement and the score gap do not establish true accuracy."
+  }
+}

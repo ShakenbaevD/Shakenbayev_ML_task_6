@@ -13,9 +13,13 @@ Variant: 2
 
 ## Part B — Customer types, and records to check
 
-1. What I did to the columns before clustering, and why:
-2. How I chose the number of groups, and one line per group:
-3. How I decided which records are suspicious:
+1. Used monthly_spend_tg, data_gb, voice_min, roaming_days and topups_per_month; StandardScaler put them on comparable scales. Excluded customer_id (output key) and account_number (billing identifier, not behaviour).
+2. Chose 4 groups by the highest silhouette (0.5457) among KMeans solutions with k=2..8, 30 initialisations each, seed 24073246.
+   Segment 0 (n=300): low usage and low spend; medians 2976 KZT, 4.1 GB, 126 min, 0 roaming days, 2 top-ups.
+   Segment 1 (n=610): voice-heavy customers; medians 8202 KZT, 8.2 GB, 893 min, 1 roaming days, 5 top-ups.
+   Segment 2 (n=387): frequent roaming; medians 8642 KZT, 19.6 GB, 359 min, 9 roaming days, 6 top-ups.
+   Segment 3 (n=703): data-heavy customers; medians 8676 KZT, 40.7 GB, 153 min, 1 roaming days, 4 top-ups.
+3. Ranked the minimum robust Mahalanobis distance to any group (MinCovDet, support_fraction=0.85); selected exactly 40 largest distances. This detects inconsistent combinations without treating a whole valid customer type as anomalous.
 
 ## Part C — Support messages
 

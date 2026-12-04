@@ -1,0 +1,282 @@
+{
+  "student_id": "S24073246",
+  "variant": 2,
+  "seed": 24073246,
+  "cleaning": {
+    "reference_lines_removed": {
+      "train": 1600,
+      "test": 1200
+    },
+    "greetings_removed": true,
+    "unique_cleaned_text_groups": 1277,
+    "training_reference_majority_agreement": 0.98625
+  },
+  "selection": {
+    "development_rows": 1288,
+    "folds": 3,
+    "split": "StratifiedGroupKFold; groups are identical normalised cleaned messages.",
+    "candidates": {
+      "word_svc": {
+        "fold_macro_f1": [
+          0.8287725941036982,
+          0.8040791114685535,
+          0.8501033365571965
+        ],
+        "mean_macro_f1": 0.8276516807098161,
+        "std_macro_f1": 0.023032578207399134
+      },
+      "word_logistic": {
+        "fold_macro_f1": [
+          0.8406765233136513,
+          0.8048595334071917,
+          0.843150651836243
+        ],
+        "mean_macro_f1": 0.8295622361856955,
+        "std_macro_f1": 0.0214289050445629
+      },
+      "word_and_opening_svc": {
+        "fold_macro_f1": [
+          0.8145522412958978,
+          0.7907116802865602,
+          0.8284822113281413
+        ],
+        "mean_macro_f1": 0.8112487109701997,
+        "std_macro_f1": 0.019100739206909335
+      },
+      "word_and_char_svc": {
+        "fold_macro_f1": [
+          0.8290921513825058,
+          0.8066616731150732,
+          0.8506339398749126
+        ],
+        "mean_macro_f1": 0.8287959214574973,
+        "std_macro_f1": 0.021987630047960453
+      }
+    },
+    "selected_model": "word_logistic"
+  },
+  "holdout": {
+    "rows": 312,
+    "shared_cleaned_text_groups": 0,
+    "macro_f1": 0.8114026410280795,
+    "classification_report": {
+      "account": {
+        "precision": 0.8484848484848485,
+        "recall": 0.8235294117647058,
+        "f1-score": 0.835820895522388,
+        "support": 68.0
+      },
+      "billing": {
+        "precision": 0.8536585365853658,
+        "recall": 0.7777777777777778,
+        "f1-score": 0.813953488372093,
+        "support": 90.0
+      },
+      "device": {
+        "precision": 0.7236842105263158,
+        "recall": 0.873015873015873,
+        "f1-score": 0.7913669064748201,
+        "support": 63.0
+      },
+      "network": {
+        "precision": 0.8181818181818182,
+        "recall": 0.7912087912087912,
+        "f1-score": 0.8044692737430168,
+        "support": 91.0
+      },
+      "accuracy": 0.8108974358974359,
+      "macro avg": {
+        "precision": 0.8110023534445872,
+        "recall": 0.816382963441787,
+        "f1-score": 0.8114026410280795,
+        "support": 312.0
+      },
+      "weighted avg": {
+        "precision": 0.8159387458569102,
+        "recall": 0.8108974358974359,
+        "f1-score": 0.811392480344676,
+        "support": 312.0
+      }
+    },
+    "confusion_matrix_topic_order": [
+      "account",
+      "billing",
+      "device",
+      "network"
+    ],
+    "confusion_matrix": [
+      [
+        56,
+        1,
+        6,
+        5
+      ],
+      [
+        2,
+        70,
+        11,
+        7
+      ],
+      [
+        1,
+        3,
+        55,
+        4
+      ],
+      [
+        7,
+        8,
+        4,
+        72
+      ]
+    ]
+  },
+  "top_positive_words": [
+    {
+      "topic": "account",
+      "rank": 1,
+      "word": "to",
+      "coefficient": 3.2811998654783974
+    },
+    {
+      "topic": "account",
+      "rank": 2,
+      "word": "my",
+      "coefficient": 2.089052046984332
+    },
+    {
+      "topic": "account",
+      "rank": 3,
+      "word": "mistake",
+      "coefficient": 1.9660771106495445
+    },
+    {
+      "topic": "account",
+      "rank": 4,
+      "word": "registered",
+      "coefficient": 1.9660771106495445
+    },
+    {
+      "topic": "account",
+      "rank": 5,
+      "word": "number",
+      "coefficient": 1.8345637225567744
+    },
+    {
+      "topic": "account",
+      "rank": 6,
+      "word": "profile",
+      "coefficient": 1.5453170547411312
+    },
+    {
+      "topic": "billing",
+      "rank": 1,
+      "word": "payment",
+      "coefficient": 3.139021972059648
+    },
+    {
+      "topic": "billing",
+      "rank": 2,
+      "word": "was",
+      "coefficient": 2.5968185793204004
+    },
+    {
+      "topic": "billing",
+      "rank": 3,
+      "word": "month",
+      "coefficient": 2.1718997479748396
+    },
+    {
+      "topic": "billing",
+      "rank": 4,
+      "word": "not",
+      "coefficient": 1.789732003327252
+    },
+    {
+      "topic": "billing",
+      "rank": 5,
+      "word": "fee",
+      "coefficient": 1.6485587814456997
+    },
+    {
+      "topic": "billing",
+      "rank": 6,
+      "word": "refund",
+      "coefficient": 1.6321486423637737
+    },
+    {
+      "topic": "device",
+      "rank": 1,
+      "word": "router",
+      "coefficient": 2.4387217285636273
+    },
+    {
+      "topic": "device",
+      "rank": 2,
+      "word": "sim",
+      "coefficient": 2.1172786614337804
+    },
+    {
+      "topic": "device",
+      "rank": 3,
+      "word": "modem",
+      "coefficient": 1.8460789773391428
+    },
+    {
+      "topic": "device",
+      "rank": 4,
+      "word": "phone",
+      "coefficient": 1.5410146005955987
+    },
+    {
+      "topic": "device",
+      "rank": 5,
+      "word": "set",
+      "coefficient": 1.5304488964354312
+    },
+    {
+      "topic": "device",
+      "rank": 6,
+      "word": "of",
+      "coefficient": 1.5240741200323338
+    },
+    {
+      "topic": "network",
+      "rank": 1,
+      "word": "keeps",
+      "coefficient": 2.4486211259571755
+    },
+    {
+      "topic": "network",
+      "rank": 2,
+      "word": "dropping",
+      "coefficient": 1.7701393448870546
+    },
+    {
+      "topic": "network",
+      "rank": 3,
+      "word": "signal",
+      "coefficient": 1.7701393448870546
+    },
+    {
+      "topic": "network",
+      "rank": 4,
+      "word": "reach",
+      "coefficient": 1.5891137481644337
+    },
+    {
+      "topic": "network",
+      "rank": 5,
+      "word": "website",
+      "coefficient": 1.5891137481644337
+    },
+    {
+      "topic": "network",
+      "rank": 6,
+      "word": "down",
+      "coefficient": 1.4619358139163277
+    }
+  ],
+  "final_training_rows": 1600,
+  "submission_rows": 1200
+}

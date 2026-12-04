@@ -23,5 +23,10 @@ Variant: 2
 
 ## Part C — Support messages
 
-1. My estimate of macro-F1, and how I got it:
-2. The words my model relies on most for each topic, and what that told me:
+1. Removed helpdesk Ref/desk lines and greetings; used word_logistic with TF-IDF features. message_id is an output key, not a predictor.
+   Identical cleaned texts were grouped: 3-fold stratified group CV on 1288 development rows selected the model (macro-F1 0.8296); untouched holdout of 312 rows gave macro-F1 0.8114, with zero shared text groups; seed 24073246.
+2. Highest positive word coefficients for account: to, my, mistake, registered, number, profile.
+   Highest positive word coefficients for billing: payment, was, month, not, fee, refund.
+   Highest positive word coefficients for device: router, sim, modem, phone, set, of.
+   Highest positive word coefficients for network: keeps, dropping, signal, reach, website, down.
+   Topic words capture access, charges, equipment and connectivity; high-ranked function words (to, my, was, of) also show dependence on phrasing templates. Ref/desk codes were removed; generic or multi-topic requests remain difficult.

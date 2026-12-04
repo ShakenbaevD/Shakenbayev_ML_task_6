@@ -1,4 +1,4 @@
-"""Part A: reproducible churn ranking for student S24073246.
+"""Part A: reproducible churn ranking for student 24073246.
 
 Run from Git Bash: ./.venv/Scripts/python.exe part_a.py
 The source CSV files are read only. Validation never uses churn_test labels.
@@ -20,8 +20,8 @@ from sklearn.model_selection import StratifiedKFold, train_test_split
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
-STUDENT_ID = "S24073246"
-SEED = int(STUDENT_ID[1:])
+STUDENT_ID = "24073246"
+SEED = int(STUDENT_ID)
 VARIANT = SEED % 4
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data" / f"variant_{VARIANT}"

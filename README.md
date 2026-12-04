@@ -1,6 +1,6 @@
 # Shakenbayev ML Task 6
 
-Student ID: S24073246
+Student ID: 24073246
 
 Variant: 2 (`24073246 % 4`)
 

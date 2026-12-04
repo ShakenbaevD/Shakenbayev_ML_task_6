@@ -23,8 +23,8 @@ from sklearn.pipeline import FeatureUnion, Pipeline
 from sklearn.preprocessing import FunctionTransformer
 from sklearn.svm import LinearSVC
 
-STUDENT_ID = "S24073246"
-SEED = int(STUDENT_ID[1:])
+STUDENT_ID = "24073246"
+SEED = int(STUDENT_ID)
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data" / f"variant_{SEED % 4}"
 TOPICS = ["account", "billing", "device", "network"]

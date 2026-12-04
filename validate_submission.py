@@ -79,7 +79,7 @@ def main() -> None:
     print("PASS: topics.csv (1,200 messages with valid topics).")
 
     report = (ROOT / "REPORT.md").read_text(encoding="utf-8")
-    require(re.search(r"^Student ID:\s*S24073246\s*$", report, re.MULTILINE) is not None,
+    require(re.search(r"^Student ID:\s*24073246\s*$", report, re.MULTILINE) is not None,
             "Missing or incorrect Student ID.")
     require(re.search(r"^Variant:\s*2\s*$", report, re.MULTILINE) is not None,
             "Missing or incorrect variant.")
